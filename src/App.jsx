@@ -1,5 +1,4 @@
 import { Routes, Route, Link, Navigate } from "react-router-dom";
-import { useState, useEffect } from "react";
 
 import Login from "./pages/Login";
 import EventSimulator from "./pages/EventSimulator";
@@ -10,16 +9,7 @@ import RulesManager from "./pages/RulesManager";
 import Metrics from "./pages/Metrics";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  useEffect(() => {
-    const auth = localStorage.getItem("isAuthenticated");
-    setIsAuthenticated(auth === "true");
-  }, []);
-
-  const ProtectedRoute = ({ children }) => {
-    return isAuthenticated ? children : <Navigate to="/" />;
-  };
+  const isAuthenticated = localStorage.getItem("isAuthenticated");
 
   return (
     <div>
@@ -35,59 +25,52 @@ function App() {
       )}
 
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route
+          path="/"
+          element={
+            isAuthenticated ? <Navigate to="/dashboard" /> : <Login />
+          }
+        />
 
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
+            isAuthenticated ? <Dashboard /> : <Navigate to="/" />
           }
         />
 
         <Route
           path="/simulate"
           element={
-            <ProtectedRoute>
-              <EventSimulator />
-            </ProtectedRoute>
+            isAuthenticated ? <EventSimulator /> : <Navigate to="/" />
           }
         />
 
         <Route
           path="/audit"
           element={
-            <ProtectedRoute>
-              <AuditLog />
-            </ProtectedRoute>
+            isAuthenticated ? <AuditLog /> : <Navigate to="/" />
           }
         />
 
         <Route
           path="/later"
           element={
-            <ProtectedRoute>
-              <LaterQueue />
-            </ProtectedRoute>
+            isAuthenticated ? <LaterQueue /> : <Navigate to="/" />
           }
         />
 
         <Route
           path="/rules"
           element={
-            <ProtectedRoute>
-              <RulesManager />
-            </ProtectedRoute>
+            isAuthenticated ? <RulesManager /> : <Navigate to="/" />
           }
         />
 
         <Route
           path="/metrics"
           element={
-            <ProtectedRoute>
-              <Metrics />
-            </ProtectedRoute>
+            isAuthenticated ? <Metrics /> : <Navigate to="/" />
           }
         />
       </Routes>
